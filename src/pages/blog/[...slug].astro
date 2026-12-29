@@ -26,6 +26,8 @@ export const getStaticPaths: GetStaticPaths = async () => {
 };
 
 const { post, sonraki } = Astro.props;
+// Sektöre özel yazılarda talep formu o sektörün başlığıyla açılır (yazı adı -> sektör)
+const SEKTOR_ESLEME: Record<string, string> = { 'dis-klinikleri-icin-web-sitesi': 'Diş kliniği' };
 const { Content } = await render(post);
 
 const DIL = SAYFA_DILI;
@@ -38,6 +40,7 @@ const tarih = post.data.pubDate.toLocaleDateString(DIL === 'en' ? 'en-GB' : 'tr-
 // eskiyor ve kimse güncellemeyi hatırlamıyor.
 const kelime = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length;
 const dakika = Math.max(1, Math.round(kelime / 200));
+import AnalizCagrisi from '../../components/AnalizCagrisi.astro';
 ---
 
 <BaseLayout
@@ -97,6 +100,8 @@ const dakika = Math.max(1, Math.round(kelime / 200));
 		<div class="prose prose-slate max-w-none dark:prose-invert">
 			<Content />
 		</div>
+
+		{DIL === 'tr' && <AnalizCagrisi kaynak={'blog-' + post.id} sektor={SEKTOR_ESLEME[post.id] ?? ''} />}
 
 		<footer class="yazi-alt">
 			<a class="geri" href={yol(DIL, 'blog')}>{m('yazi.tumune')}</a>

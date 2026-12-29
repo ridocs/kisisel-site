@@ -1,0 +1,79 @@
+---
+/**
+ * Ücretsiz analiz çağrısı: Lexia panelinin herkese açık talep formuna gider.
+ *
+ * Form ayrı bir alt alanda (lead.mustafaeybek.com/talep). `kaynak` hangi sayfadan
+ * gelindiğini, `sektor` (isteğe bağlı) formun başlığını sektöre göre değiştirir.
+ * Talep panelde lead olarak düşer ve kaynağı kayda geçer.
+ *
+ * Yalnızca Türkçe sayfalarda basılır: form Türkçe.
+ * Tarayıcıya JavaScript inmiyor; düz bağlantı.
+ */
+interface Props {
+	kaynak: string;
+	sektor?: string;
+	baslik?: string;
+	metin?: string;
+}
+
+const {
+	kaynak,
+	sektor = '',
+	baslik = 'İşletmeniz Google’da nasıl görünüyor?',
+	metin = 'Formu doldurun; Google profilinizi, web sitenizi ve bölgenizdeki rakiplerinizi inceleyip size özel kısa bir rapor hazırlayalım. Ücretsizdir, bir yükümlülük getirmez.',
+} = Astro.props;
+
+const adres = new URL('https://lead.mustafaeybek.com/talep');
+adres.searchParams.set('kaynak', kaynak.slice(0, 40));
+if (sektor) adres.searchParams.set('sektor', sektor);
+---
+
+<aside class="analiz" aria-label="Ücretsiz analiz">
+	<p class="analiz-baslik">{baslik}</p>
+	<p class="analiz-metin">{metin}</p>
+	<a class="analiz-dugme" href={adres.toString()} rel="noopener">Ücretsiz analiz iste</a>
+</aside>
+
+<style>
+	.analiz {
+		margin-top: 2.5rem;
+		padding: 1.5rem;
+		border-radius: 1rem;
+		background: var(--color-marka-50);
+		border: 1px solid var(--border);
+	}
+	:global(.dark) .analiz {
+		background: var(--card);
+	}
+	.analiz-baslik {
+		margin: 0;
+		font-size: 1.125rem;
+		font-weight: 600;
+		color: var(--foreground);
+	}
+	.analiz-metin {
+		margin: 0.5rem 0 1rem;
+		font-size: 0.9375rem;
+		line-height: 1.65;
+		color: var(--muted-foreground);
+	}
+	.analiz-dugme {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.625rem 1.125rem;
+		border-radius: 999px;
+		font-size: 0.9375rem;
+		font-weight: 600;
+		text-decoration: none;
+		background: var(--primary);
+		color: var(--primary-foreground);
+		transition: opacity 150ms ease-out;
+	}
+	.analiz-dugme:hover {
+		opacity: 0.9;
+	}
+	.analiz-dugme:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 2px;
+	}
+</style>

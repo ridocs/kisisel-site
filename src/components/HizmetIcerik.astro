@@ -80,6 +80,7 @@ const whatsappMesaji = WHATSAPP_MESAJ[dil];
 const whatsappBaglantisi = WHATSAPP
 	? `https://wa.me/${WHATSAPP}${whatsappMesaji ? `?text=${encodeURIComponent(whatsappMesaji)}` : ''}`
 	: undefined;
+import AnalizCagrisi from './AnalizCagrisi.astro';
 ---
 
 {/*
@@ -215,6 +216,7 @@ const whatsappBaglantisi = WHATSAPP
 			)
 		}
 	</div>
+	{dil === 'tr' && <AnalizCagrisi kaynak="site-hizmetler" />}
 </section>
 
 <style>
